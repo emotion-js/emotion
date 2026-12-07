@@ -79,7 +79,7 @@ const UNDEFINED_AS_OBJECT_KEY_ERROR =
   "You have passed in falsy value as style object's key (can happen when in example you pass unexported component as computed key)."
 
 let hyphenateRegex = /[A-Z]|^ms/g
-let animationRegex = /_EMO_([^_]+?)_([^]*?)_EMO_/g
+let animationRegex = /_EMO_([^]+?)_(@keyframes [^]*?)_EMO_/g
 
 const isCustomProperty = (property: string) => property.charCodeAt(1) === 45
 const isProcessableValue = (value: Interpolation) =>

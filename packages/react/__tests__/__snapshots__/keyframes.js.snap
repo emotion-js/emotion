@@ -278,6 +278,37 @@ exports[`keyframes object with string keyframes 2`] = `
 ]
 `;
 
+exports[`keyframes object with string keyframes with underscore in label 1`] = `
+@keyframes animation-0 {
+  from {
+    color: green;
+  }
+
+  to {
+    color: hotpink;
+  }
+}
+
+.emotion-0 {
+  -webkit-animation: animation-0 1s;
+  animation: animation-0 1s;
+}
+
+<div
+  className="emotion-0"
+>
+  animation-ehdz72-fade_in
+</div>
+`;
+
+exports[`keyframes object with string keyframes with underscore in label 2`] = `
+[
+  ".css-fra97f{-webkit-animation:animation-ehdz72-fade_in 1s;animation:animation-ehdz72-fade_in 1s;}",
+  "@-webkit-keyframes animation-ehdz72-fade_in{from{color:green;}to{color:hotpink;}}",
+  "@keyframes animation-ehdz72-fade_in{from{color:green;}to{color:hotpink;}}",
+]
+`;
+
 exports[`keyframes without css call 1`] = `
 @keyframes animation-0 {
   from {

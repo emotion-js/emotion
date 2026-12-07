@@ -112,6 +112,29 @@ cases(
         )
       }
     },
+    'object with string keyframes with underscore in label': {
+      render: () => {
+        let animation = keyframes`
+          from {
+            color: green;
+          }
+          to {
+            color: hotpink;
+          }
+          label: fade_in;
+        `
+
+        return (
+          <div
+            css={{
+              animation: `${animation} 1s`
+            }}
+          >
+            {animation.name}
+          </div>
+        )
+      }
+    },
     'object with animationName and opaque keyframes as value': {
       render: () => {
         let animation = keyframes(css`
