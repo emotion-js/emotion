@@ -42,3 +42,35 @@ render(
   </CacheProvider>
 )
 ```
+
+## Rendering into a shadow root
+
+Ordinary selectors in the outer document don't match elements inside a shadow root, but those elements can still inherit styles through the host. When you render there, pass the shadow root as the cache's `container` so Emotion inserts styles alongside your content.
+
+Add a host element to your HTML:
+
+```html
+<div id="shadow-host"></div>
+```
+
+Then create the shadow root, cache, and React root:
+
+```jsx
+/** @jsxImportSource @emotion/react */
+import { CacheProvider, css } from '@emotion/react'
+import createCache from '@emotion/cache'
+import { createRoot } from 'react-dom/client'
+
+const host = document.getElementById('shadow-host')
+const shadowRoot = host.attachShadow({ mode: 'open' })
+const mount = document.createElement('div')
+shadowRoot.appendChild(mount)
+
+const cache = createCache({ key: 'shadow', container: shadowRoot })
+
+createRoot(mount).render(
+  <CacheProvider value={cache}>
+    <button css={css({ color: 'rebeccapurple' })}>Inside the shadow root</button>
+  </CacheProvider>
+)
+```
