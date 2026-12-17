@@ -361,7 +361,9 @@ function createStringFromObject(
   return string
 }
 
-let labelPattern = /label:\s*([^\s;{]+)\s*(;|$)/g
+// `label` must not be preceded by a word character or a hyphen,
+// so that properties such as `--custom-property-label` are not treated as labels
+let labelPattern = /(?:^|[^\w-])label:\s*([^\s;{]+)\s*(?=;|$)/g
 
 // this is the cursor for keyframes
 // keyframes are stored on the SerializedStyles object as a linked list
