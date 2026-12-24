@@ -14,10 +14,14 @@ type Cursor = {
 }
 
 export type CSSProperties = CSS.PropertiesFallback<number | string>
+
+// Specializing Extract<T, string> reduces instantiations for large CSS unions.
+type StringValue<T> = T extends string ? T : never
+
 export type CSSPropertiesWithMultiValues = {
   [K in keyof CSSProperties]:
     | CSSProperties[K]
-    | ReadonlyArray<Extract<CSSProperties[K], string>>
+    | ReadonlyArray<StringValue<CSSProperties[K]>>
 }
 
 export type CSSPseudos = { [K in CSS.Pseudos]?: CSSObject }
