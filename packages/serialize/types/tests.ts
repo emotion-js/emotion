@@ -1,4 +1,9 @@
-import { CSSObject, Keyframes, serializeStyles } from '@emotion/serialize'
+import {
+  CSSObject,
+  CSSPropertiesWithMultiValues,
+  Keyframes,
+  serializeStyles
+} from '@emotion/serialize'
 
 declare const testTemplateStringsArray: TemplateStringsArray
 declare const testKeyframes: Keyframes
@@ -59,3 +64,25 @@ let cssObject: CSSObject = {
 
 // $ExpectError
 cssObject = { fontWeight: 'wrong' }
+
+const positions = ['-webkit-sticky', 'sticky'] as const
+const fallbacks: CSSPropertiesWithMultiValues = {
+  position: positions,
+  WebkitUserSelect: ['none', 'text'] as const,
+  margin: [0, '1rem'],
+  opacity: 0.5
+}
+
+// Consumers can extract string-only fallbacks even for numeric properties.
+const widths: Extract<
+  CSSPropertiesWithMultiValues['width'],
+  ReadonlyArray<string>
+> = ['10px', '1rem'] as const
+
+serializeStyles([fallbacks, { width: widths }])
+cssObject = { ...fallbacks, '--accent': 'hotpink' }
+
+// $ExpectError
+cssObject = { position: ['relative', 'invalid'] as const }
+// $ExpectError
+cssObject = { margin: [['1rem']] }
